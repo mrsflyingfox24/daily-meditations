@@ -1,45 +1,188 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="theme-color" content="#171522">
-
-  <meta name="description" content="Daily Meditations - A free companion for recovery, hope and spiritual growth.">
-
+  <meta name="description" content="Daily Meditations - Free recovery support and inspiration.">
   <title>Daily Meditations</title>
-
   <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
-  <header class="header">
-
-    <div class="brand">
-
-      <span class="brand-icon">✦</span>
-
-      <div>
-
-        <h1>Daily Meditations</h1>
-
-        <p>One day at a time.</p>
-
-      </div>
-
+<header class="header">
+  <div class="brand">
+    <span class="brand-icon">✦</span>
+    <div>
+      <h1>Daily Meditations</h1>
+      <p>One day at a time.</p>
     </div>
+  </div>
+</header>
 
-  </header>
+<main class="container">
 
-  <main class="container">
-
+  <!-- HOME -->
+  <section id="home" class="page active">
     <section class="welcome">
+      <p class="eyebrow">YOUR RECOVERY JOURNEY</p>
+      <h2>Today is a new beginning.</h2>
+      <p>You only need to take the next step.</p>
+    </section>
 
-      <p class="eyebrow">YOUR RECOVER
+    <section class="daily-card">
+      <span class="card-label">✦ DAILY INSPIRATION</span>
+      <h2 id="daily-message">Progress, not perfection.</h2>
+      <p>Every day is another opportunity to grow, heal and become stronger.</p>
+      <button onclick="saveFavourite(getDailyMessage())">
+        ♡ Save inspiration
+      </button>
+    </section>
+
+    <section class="section">
+      <h2>Your daily readings</h2>
+      <div class="reading-grid">
+        <a class="feature-card"
+           href="https://na.org/daily-meditations/"
+           target="_blank" rel="noopener">
+          <span class="feature-icon">☀️</span>
+          <h3>Just for Today</h3>
+          <p>Daily recovery meditation</p>
+          <span class="card-link">Read today →</span>
+        </a>
+
+        <a class="feature-card"
+           href="https://na.org/"
+           target="_blank" rel="noopener">
+          <span class="feature-icon">🌿</span>
+          <h3>Spiritual Principle a Day</h3>
+          <p>Explore NA resources</p>
+          <span class="card-link">Explore →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Your recovery tools</h2>
+      <div class="tools-list">
+        <button class="tool-card" onclick="showPage('journal')">
+          <span>📝</span>
+          <div><h3>Daily Reflections</h3><p>Write your thoughts</p></div>
+          <span>›</span>
+        </button>
+
+        <button class="tool-card" onclick="showPage('favorites')">
+          <span>♡</span>
+          <div><h3>Favourite Readings</h3><p>Save inspiration</p></div>
+          <span>›</span>
+        </button>
+
+        <button class="tool-card" onclick="showPage('milestones')">
+          <span>🏆</span>
+          <div><h3>Recovery Milestones</h3><p>Celebrate your progress</p></div>
+          <span>›</span>
+        </button>
+
+        <button class="tool-card" onclick="showPage('meetings')">
+          <span>🤝</span>
+          <div><h3>Meeting Finder</h3><p>Find recovery meetings</p></div>
+          <span>›</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panic-card">
+      <span>💜</span>
+      <h2>Having a difficult moment?</h2>
+      <p>You are not alone. Take a breath. You only need to get through this moment.</p>
+      <button onclick="showSupport()">I NEED SUPPORT</button>
+    </section>
+  </section>
+
+  <!-- READINGS -->
+  <section id="readings" class="page">
+    <h2>Daily Readings ☀️</h2>
+    <p>Take a moment for your recovery today.</p>
+
+    <div class="tools-list">
+      <a class="tool-card" href="https://na.org/daily-meditations/"
+         target="_blank" rel="noopener">
+        ☀️ <div><h3>Just for Today</h3><p>Official NA daily meditation</p></div> ›
+      </a>
+      <a class="tool-card" href="https://na.org/"
+         target="_blank" rel="noopener">
+        🌿 <div><h3>A Spiritual Principle a Day</h3><p>Official NA resources</p></div> ›
+      </a>
+    </div>
+  </section>
+
+  <!-- FAVOURITES -->
+  <section id="favorites" class="page">
+    <h2>♡ My Favourites</h2>
+    <p>Your saved inspirational messages.</p>
+    <div id="favourites-list"></div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section id="journal" class="page">
+    <h2>📝 Daily Reflections</h2>
+    <p>Take a moment to check in with yourself.</p>
+
+    <label for="reflection">What is on your mind today?</label>
+    <textarea id="reflection" rows="7"
+      placeholder="Write whatever you need to get out..."></textarea>
+
+    <button onclick="submitReflection()">Save reflection</button>
+
+    <h3>Your past reflections</h3>
+    <div id="reflections-list"></div>
+  </section>
+
+  <!-- MILESTONES -->
+  <section id="milestones" class="page">
+    <h2>🏆 Recovery Milestones</h2>
+    <p>Every day of progress matters.</p>
+
+    <label for="recovery-date">Choose your recovery start date</label>
+    <input type="date" id="recovery-date">
+
+    <button onclick="updateMilestones()">Calculate my progress</button>
+
+    <div id="milestone-result"></div>
+  </section>
+
+  <!-- MEETINGS -->
+  <section id="meetings" class="page">
+    <h2>🤝 Meeting Finder</h2>
+    <p>Connection makes recovery stronger.</p>
+
+    <a class="feature-card" href="https://www.na.org/meetingsearch/"
+       target="_blank" rel="noopener">
+      <span class="feature-icon">🌎</span>
+      <h3>Find an NA meeting</h3>
+      <p>Search official Narcotics Anonymous meeting resources.</p>
+      <span class="card-link">Find meetings →</span>
+    </a>
+  </section>
+
+  <footer>
+    <p>Daily Meditations</p>
+    <p>Progress, not perfection. ♡</p>
+    <p>Recovery is possible.</p>
+  </footer>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="active" onclick="showPage('home')">⌂<span>Home</span></button>
+  <button onclick="showPage('readings')">☀<span>Readings</span></button>
+  <button onclick="showPage('favorites')">♡<span>Favourites</span></button>
+  <button onclick="showPage('journal')">✎<span>Journal</span></button>
+</nav>
+
+<script src="app.js"></script>
+
+</body>
+</html>
