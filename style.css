@@ -1,0 +1,321 @@
+
+/* DAILY MEDITATIONS
+   Main app design
+*/
+
+:root {
+  --background: #171522;
+  --surface: #211e30;
+  --surface-light: #2a263a;
+  --purple: #a78bfa;
+  --purple-dark: #8063ce;
+  --text: #f5f1ff;
+  --muted: #aaa3ba;
+  --border: #383248;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  line-height: 1.6;
+  padding-bottom: 90px;
+}
+
+/* HEADER */
+
+.header {
+  padding: 22px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  color: var(--purple);
+  font-size: 32px;
+}
+
+.brand h1 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* WELCOME */
+
+.welcome {
+  padding: 25px 0;
+}
+
+.eyebrow {
+  color: var(--purple);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.welcome h2 {
+  font-size: 29px;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.welcome p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* DAILY INSPIRATION */
+
+.daily-card {
+  background: linear-gradient(
+    135deg,
+    #393052,
+    #29243c
+  );
+  border: 1px solid #55456e;
+  border-radius: 20px;
+  padding: 24px;
+  margin: 15px 0 35px;
+}
+
+.card-label {
+  color: #d0baff;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.daily-card h2 {
+  font-size: 24px;
+  margin: 18px 0 10px;
+}
+
+.daily-card p {
+  color: #d6cfe5;
+  font-size: 14px;
+}
+
+.daily-card .affirmation {
+  margin-top: 20px;
+  color: white;
+  font-style: italic;
+}
+
+/* SECTIONS */
+
+.section {
+  margin: 35px 0;
+}
+
+.section > h2 {
+  font-size: 19px;
+  margin-bottom: 16px;
+}
+
+/* READING CARDS */
+
+.reading-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 17px;
+  text-decoration: none;
+  color: var(--text);
+  min-height: 190px;
+}
+
+.feature-icon {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.feature-card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.card-link {
+  color: var(--purple);
+  font-size: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* RECOVERY TOOLS */
+
+.tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tool-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.tool-card > span:first-child {
+  font-size: 23px;
+}
+
+.tool-card div {
+  flex: 1;
+}
+
+.tool-card h3 {
+  font-size: 14px;
+}
+
+.tool-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tool-card > span:last-child {
+  color: var(--purple);
+  font-size: 24px;
+}
+
+/* PANIC SUPPORT */
+
+.panic-card {
+  text-align: center;
+  padding: 25px 20px;
+  background: var(--surface);
+  border: 1px solid #59436e;
+  border-radius: 20px;
+  margin: 35px 0;
+}
+
+.panic-card > span {
+  font-size: 35px;
+}
+
+.panic-card h2 {
+  font-size: 20px;
+  margin: 12px 0;
+}
+
+.panic-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.panic-card button {
+  background: var(--purple-dark);
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  color: white;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 25px 0;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  background: #211e30;
+  border-top: 1px solid var(--border);
+  padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
+  z-index: 10;
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 21px;
+}
+
+.bottom-nav a span {
+  font-size: 10px;
+}
+
+.bottom-nav a.active {
+  color: var(--purple);
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 360px) {
+  .container {
+    padding: 15px;
+  }
+
+  .welcome h2 {
+    font-size: 25px;
+  }
+
+  .feature-card {
+    padding: 12px;
+  }
+}
